@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎃 Haunted Solitaire — Halloween Edition</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Intro Screen -->
+    <div id="introScreen" class="intro-screen">
+      <div class="intro-content">
+        <h1 class="intro-title">Haunted Solitaire</h1>
+
+        <div class="intro-buttons">
+          <button id="startGameBtn" class="intro-btn primary">Start</button>
+          <button id="instructionsBtn" class="intro-btn secondary">Instructions</button>
+          <button id="scoresBtn" class="intro-btn secondary">Score</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructionsModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>How to Play Haunted Solitaire</h2>
+        <div class="instructions-text">
+          <h3>Objective:</h3>
+          <p>Move all cards to the four foundation piles, building from Ace to King by suit.</p>
+          
+          <h3>Gameplay:</h3>
+          <ul>
+            <li><strong>Tableau:</strong> Build down by alternating colors (red on black, black on red)</li>
+            <li><strong>Foundations:</strong> Build up by suit (A, 2, 3... K)</li>
+            <li><strong>Stock:</strong> Click to deal cards to waste pile</li>
+            <li><strong>Empty Columns:</strong> Only Kings can be placed on empty tableau columns</li>
+          </ul>
+          
+          <h3>Controls:</h3>
+          <ul>
+            <li>Click a card to select it (orange outline)</li>
+            <li>Click destination to move the selected card</li>
+            <li>Click face-down cards to flip them</li>
+            <li>Use hint button when stuck</li>
+          </ul>
+        </div>
+        <div style="text-align: center;">
+          <button id="closeInstructionsBtn" class="modal-btn">Got it!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scores Modal -->
+    <div id="scoresModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>High Scores & Statistics</h2>
+
+        <div class="intro-stats">
+          <div class="stat-item">
+            <span class="stat-label">Games Played:</span>
+            <span id="gamesPlayed" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Games Won:</span>
+            <span id="gamesWon" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Win Rate:</span>
+            <span id="winRate" class="stat-value">0%</span>
+          </div>
+        </div>
+
+        <div id="scoresList" class="scores-list">
+          <p style="text-align: center; font-family: 'Creepster', serif;">No games completed yet. Start playing to see your scores!</p>
+        </div>
+        <div style="text-align: center;">
+          <button id="clearScoresBtn" class="modal-btn secondary">Clear Scores</button>
+          <button id="closeScoresBtn" class="modal-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Halloween Facts Modal -->
+    <div id="halloweenFactsModal" class="modal hidden">
+      <div class="modal-content" style="max-width: 800px;">
+        <h2>🎃 Halloween Facts 🎃</h2>
+
+        <ul style="
+          font-family: 'Creepster', serif;
+          font-size: 14px;
+          line-height: 1.6;
+          color: #ddd;
+          margin: 0;
+          padding-left: 20px;
+          list-style-type: disc;
+          columns: 2;
+          column-gap: 40px;
+        ">
+          <li style="margin-bottom: 12px;">Halloween originated from the ancient Celtic festival of Samhain, marking the end of harvest season</li>
+          <li style="margin-bottom: 12px;">Ireland is believed to be the birthplace of Halloween and came to America with Irish immigrants</li>
+          <li style="margin-bottom: 12px;">Jack-o'-lanterns were originally carved from turnips and potatoes, not pumpkins</li>
+          <li style="margin-bottom: 12px;">The fear of Halloween is called 'Samhainophobia' and affects thousands worldwide</li>
+          <li style="margin-bottom: 12px;">Orange and black became Halloween colors because orange represents harvest and black represents death</li>
+          <li style="margin-bottom: 12px;">Bobbing for apples was once a fortune-telling game to predict future romantic partners</li>
+          <li style="margin-bottom: 12px;">The world record for fastest pumpkin carving is just 16.47 seconds</li>
+          <li style="margin-bottom: 12px;">Americans spend over $9 billion on Halloween annually, making it the second largest commercial holiday</li>
+          <li style="margin-bottom: 12px;">The tradition of trick-or-treating evolved from the medieval practice of 'souling'</li>
+          <li style="margin-bottom: 12px;">Black cats were once believed to be witches in disguise during medieval times</li>
+          <li style="margin-bottom: 12px;">The largest pumpkin ever grown weighed over 2,600 pounds</li>
+          <li style="margin-bottom: 12px;">Vampires, werewolves, and zombies are the most popular Halloween costume themes</li>
+          <li style="margin-bottom: 12px;">Halloween is the third largest party day of the year after New Year's Eve and Super Bowl Sunday</li>
+          <li style="margin-bottom: 12px;">The word 'witch' comes from the Old English 'wicce' meaning 'wise woman'</li>
+          <li style="margin-bottom: 12px;">Candy corn was originally called 'Chicken Feed' when it was first made in the 1880s</li>
+          <li style="margin-bottom: 12px;">The tradition of wearing costumes comes from Celtic beliefs about disguising yourself from evil spirits</li>
+          <li style="margin-bottom: 12px;">Michael Myers' mask in the movie 'Halloween' was actually a Captain Kirk mask painted white</li>
+          <li style="margin-bottom: 12px;">Chocolate candy bars top the list of most popular Halloween candy</li>
+          <li style="margin-bottom: 12px;">Scotland is home to many Halloween traditions including 'guising' - the predecessor to trick-or-treating</li>
+          <li style="margin-bottom: 12px;">The Salem Witch Trials took place in 1692 and resulted in 20 executions</li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button id="closeHalloweenFactsBtn" class="modal-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="game-screen hidden">
+      <header style="text-align: center;">
+        <div class="game-header">
+          <h1>🎃 Haunted Solitaire 🕸️</h1>
+          <div class="game-info">
+            <span>Moves: <span id="moveCounter">0</span></span>
+            <span>Time: <span id="timeCounter">0:00</span></span>
+          </div>
+        </div>
+        <div class="controls" style="justify-content: center;">
+          <button id="newBtn">🦇 New Game</button>
+          <button id="hintBtn">🔮 Spirit Guide</button>
+          <button id="autoBtn">⚡ Auto-Move</button>
+          <button id="themeBtn">🌙 Dark Mode</button>
+          <button id="halloweenFactsBtn">🎃 Halloween Facts</button>
+          <button id="menuBtn">📋 Menu</button>
+        </div>
+      </header>
+
+      <div class="board">
+        <div class="top-row">
+          <div class="left-row">
+            <div id="stock" class="pile">
+              <div class="blood-drip"></div>
+            </div>
+            <div id="waste" class="pile"></div>
+          </div>
+
+          <!-- Halloween decoration between stock/waste and foundations -->
+          <div style="flex: 1; display: flex; align-items: center; margin: 0 20px;">
+            <div style="width: 100%; height: 160px;">
+              <img src="scary-happy-halloween.jpg" alt="Halloween decoration" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px; filter: drop-shadow(0 0 15px rgba(255,69,0,0.7));">
+            </div>
+          </div>
+
+          <div class="piles-row" id="foundations"></div>
+        </div>
+
+        <div class="game-area" style="display: flex; flex-direction: column; align-items: center;">
+          <div class="tableau" id="tableau" style="justify-content: center;"></div>
+        </div>
+
+        <div style="text-align: center; margin: -90px 0 20px 0; font-family: 'Creepster', serif; color: var(--accent); font-size: 14px; line-height: 1.6; text-shadow: 0 0 8px rgba(255,69,0,0.5);">
+          The spirits arrange a fresh challenge...<br>
+          🕯️ A game from the realm beyond... Save this cursed HTML and open in any browser 👻<br>
+          Happy Halloween! May the spirits be with you... 🎃
+        </div>
+
+        <div class="status" id="status">The cards whisper your fate... Good luck, mortal soul.</div>
+      </div>
+
+      <footer></footer>
+    </div>
+  </div>
+
+  <script>
+    // Disable all console output to prevent any debug messages
+    if(typeof console !== "undefined") {
+      console.log = console.warn = console.error = console.info = console.debug = function(){};
+    }
+    
+    // Basic Klondike implementation with click-to-move
+    (function(){
+      'use strict';
+      
+      const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+      const SUITS = ['♠','♥','♦','♣'];
+      const SPOOKY_SYMBOL = '💀'; // Static skull symbol for all card backs
+      
+      // Spooky messages for different game events
+      const MESSAGES = {
+        newGame: [
+          "The cards have been shuffled by ghostly hands...",
+          "A new game begins in the haunted realm...",
+          "The spirits arrange a fresh challenge...",
+          "Cards dance in the moonlight, ready for play..."
+        ],
+        cardFlip: [
+          "A secret emerges from the shadows...",
+          "The darkness reveals its mystery...",
+          "What was hidden now comes to light...",
+          "The card turns, whispering ancient secrets..."
+        ],
+        goodMove: [
+          "The spirits approve of your wisdom...",
+          "A ghostly whisper of approval echoes...",
+          "The cards align with supernatural grace...",
+          "Your move pleases the haunted deck..."
+        ],
+        foundationMove: [
+          "The altar accepts your offering...",
+          "Cards ascend to their ethereal throne...",
+          "The foundation grows stronger with dark magic...",
+          "Another soul joins the cursed pile..."
+        ],
+        noHints: [
+          "The spirits are silent... no guidance comes...",
+          "The otherworld offers no counsel now...",
+          "Even the ghosts are puzzled by this state...",
+          "The crystal ball shows only darkness..."
+        ],
+        win: [
+          "🎃 VICTORY! The haunted cards bow to your mastery! 👻",
+          "🕸️ You've conquered the spectral solitaire! 🦇",
+          "💀 The spirits celebrate your triumph! ⚰️",
+          "🌙 You are now the master of this cursed realm! 🕯️"
+        ]
+      };
+
+      // DOM references
+      const elements = {
+        // Intro screen
+        introScreen: document.getElementById('introScreen'),
+        gameScreen: document.getElementById('gameScreen'),
+        startGameBtn: document.getElementById('startGameBtn'),
+        instructionsBtn: document.getElementById('instructionsBtn'),
+        scoresBtn: document.getElementById('scoresBtn'),
+        menuBtn: document.getElementById('menuBtn'),
+        
+        // Modals
+        instructionsModal: document.getElementById('instructionsModal'),
+        closeInstructionsBtn: document.getElementById('closeInstructionsBtn'),
+        scoresModal: document.getElementById('scoresModal'),
+        closeScoresBtn: document.getElementById('closeScoresBtn'),
+        clearScoresBtn: document.getElementById('clearScoresBtn'),
+        scoresList: document.getElementById('scoresList'),
+        halloweenFactsModal: document.getElementById('halloweenFactsModal'),
+        halloweenFactsBtn: document.getElementById('halloweenFactsBtn'),
+        closeHalloweenFactsBtn: document.getElementById('closeHalloweenFactsBtn'),
+        
+        // Stats
+        gamesPlayed: document.getElementById('gamesPlayed'),
+        gamesWon: document.getElementById('gamesWon'),
+        winRate: document.getElementById('winRate'),
+        moveCounter: document.getElementById('moveCounter'),
+        timeCounter: document.getElementById('timeCounter'),
+        
+        // Game elements
+        stock: document.getElementById('stock'),
+        waste: document.getElementById('waste'),
+        foundations: document.getElementById('foundations'),
+        tableau: document.getElementById('tableau'),
+        status: document.getElementById('status'),
+        newBtn: document.getElementById('newBtn'),
+        hintBtn: document.getElementById('hintBtn'),
+        autoBtn: document.getElementById('autoBtn'),
+        themeBtn: document.getElementById('themeBtn')
+      };
+
+      // Game statistics
+      let gameStats = {
+        gamesPlayed: 0,
+        gamesWon: 0,
+        scores: []
+      };
+
+      // Load saved stats
+      function loadStats() {
+        const saved = localStorage.getItem('hauntedSolitaireStats');
+        if (saved) {
+          gameStats = JSON.parse(saved);
+        }
+        updateStatsDisplay();
+      }
+
+      // Save stats
+      function saveStats() {
+        localStorage.setItem('hauntedSolitaireStats', JSON.stringify(gameStats));
+        updateStatsDisplay();
+      }
+
+      // Update stats display
+      function updateStatsDisplay() {
+        elements.gamesPlayed.textContent = gameStats.gamesPlayed;
+        elements.gamesWon.textContent = gameStats.gamesWon;
+        const winRate = gameStats.gamesPlayed > 0 ? Math.round((gameStats.gamesWon / gameStats.gamesPlayed) * 100) : 0;
+        elements.winRate.textContent = winRate + '%';
+      }
+
+      // Timer functionality
+      let gameTimer = null;
+      function startTimer() {
+        if (gameTimer) clearInterval(gameTimer);
+        gameState.startTime = Date.now();
+        gameTimer = setInterval(updateTimer, 1000);
+      }
+
+      function updateTimer() {
+        const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+        const minutes = Math.floor(elapsed / 60);
+        const seconds = elapsed % 60;
+        elements.timeCounter.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+      }
+
+      function stopTimer() {
+        if (gameTimer) {
+          clearInterval(gameTimer);
+          gameTimer = null;
+        }
+      }
+
+      // Show intro screen
+      function showIntroScreen() {
+        elements.introScreen.classList.remove('hidden');
+        elements.gameScreen.classList.add('hidden');
+        stopTimer();
+      }
+
+      // Show game screen
+      function showGameScreen() {
+        elements.introScreen.classList.add('hidden');
+        elements.gameScreen.classList.remove('hidden');
+        startTimer();
+      }
+
+      // Modal functions
+      function showModal(modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('show');
+      }
+
+      function hideModal(modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('show');
+      }
+
+      // Update scores list
+      function updateScoresList() {
+        if (gameStats.scores.length === 0) {
+          elements.scoresList.innerHTML = '<p>No games completed yet. Start playing to see your scores!</p>';
+          return;
+        }
+
+        const sortedScores = [...gameStats.scores].sort((a, b) => a.moves - b.moves || a.time - b.time);
+        
+        elements.scoresList.innerHTML = sortedScores.map((score, index) => `
+          <div class="score-entry">
+            <div>
+              <div class="score-details">#${index + 1} - ${score.moves} moves in ${formatTime(score.time)}</div>
+              <div class="score-date">${new Date(score.date).toLocaleDateString()}</div>
+            </div>
+            <div class="score-details">${score.won ? '🏆 Won' : '❌ Lost'}</div>
+          </div>
+        `).join('');
+      }
+
+      function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+      }
+
+      // Record game completion
+      function recordGameEnd(won) {
+        const gameTime = Math.floor((Date.now() - gameState.startTime) / 1000);
+        
+        gameStats.gamesPlayed++;
+        if (won) gameStats.gamesWon++;
+        
+        gameStats.scores.push({
+          date: Date.now(),
+          moves: gameState.moveCount,
+          time: gameTime,
+          won: won
+        });
+
+        // Keep only last 50 scores
+        if (gameStats.scores.length > 50) {
+          gameStats.scores = gameStats.scores.slice(-50);
+        }
+
+        saveStats();
+      }
+
+      // Event listeners for intro/menu system
+      elements.startGameBtn.addEventListener('click', () => {
+        showGameScreen();
+        initializeGame();
+      });
+
+      elements.menuBtn.addEventListener('click', showIntroScreen);
+
+      elements.instructionsBtn.addEventListener('click', () => {
+        showModal(elements.instructionsModal);
+      });
+
+      elements.closeInstructionsBtn.addEventListener('click', () => {
+        hideModal(elements.instructionsModal);
+      });
+
+      elements.scoresBtn.addEventListener('click', () => {
+        updateScoresList();
+        showModal(elements.scoresModal);
+      });
+
+      elements.closeScoresBtn.addEventListener('click', () => {
+        hideModal(elements.scoresModal);
+      });
+
+      elements.clearScoresBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to clear all scores?')) {
+          gameStats = { gamesPlayed: 0, gamesWon: 0, scores: [] };
+          saveStats();
+          updateScoresList();
+        }
+      });
+
+      elements.halloweenFactsBtn.addEventListener('click', () => {
+        showModal(elements.halloweenFactsModal);
+      });
+
+      elements.closeHalloweenFactsBtn.addEventListener('click', () => {
+        hideModal(elements.halloweenFactsModal);
+      });
+
+      // Close modals when clicking outside
+      [elements.instructionsModal, elements.scoresModal, elements.halloweenFactsModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            hideModal(modal);
+          }
+        });
+      });
+
+      // Game state
+      let gameState = {
+        deck: [],
+        stock: [],
+        waste: [],
+        foundations: [[], [], [], []],
+        tableau: [],
+        selected: null,
+        autoMove: false,
+        isDarkMode: true,
+        moveCount: 0,
+        startTime: null
+      };
+
+      // Utility functions
+      const utils = {
+        shuffle(array) {
+          const arr = [...array];
+          for(let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        },
+        
+        randomChoice(array) {
+          return array[Math.floor(Math.random() * array.length)];
+        },
+        
+        rankValue(rank) {
+          return RANKS.indexOf(rank) + 1;
+        },
+        
+        isRed(suit) {
+          return suit === '♥' || suit === '♦';
+        },
+        
+        formatTime(ms) {
+          const seconds = Math.floor(ms / 1000);
+          const minutes = Math.floor(seconds / 60);
+          return `${minutes}:${(seconds % 60).toString().padStart(2, '0')}`;
+        }
+      };
+
+      // Card creation and deck management
+      function createDeck() {
+        const deck = [];
+        for(const suit of SUITS) {
+          for(const rank of RANKS) {
+            deck.push({
+              suit,
+              rank,
+              red: utils.isRed(suit),
+              faceUp: false
+            });
+          }
+        }
+        return utils.shuffle(deck);
+      }
+
+      // Game initialization
+      function initializeGame() {
+        gameState.deck = createDeck();
+        gameState.stock = [...gameState.deck];
+        gameState.waste = [];
+        gameState.foundations = [[], [], [], []];
+        gameState.tableau = [];
+        gameState.selected = null;
+        gameState.moveCount = 0;
+        gameState.startTime = Date.now();
+        
+        // Deal cards to tableau - Standard Klondike: Only top card face-up
+        for(let col = 0; col < 7; col++) {
+          const pile = [];
+          for(let row = 0; row <= col; row++) {
+            const card = gameState.stock.shift();
+            card.faceUp = (row === col); // Only the last (top) card is face-up
+            pile.push(card);
+          }
+          gameState.tableau.push(pile);
+        }
+        
+        // Update UI
+        elements.moveCounter.textContent = gameState.moveCount;
+        startTimer();
+        render();
+        updateStatus(utils.randomChoice(MESSAGES.newGame));
+      }
+
+      // Rendering functions
+      function render() {
+        renderStock();
+        renderWaste();
+        renderFoundations();
+        renderTableau();
+      }
+
+      function renderStock() {
+        elements.stock.innerHTML = '';
+        if(gameState.stock.length > 0) {
+          const cardEl = createCardElement({ back: true, symbol: SPOOKY_SYMBOL });
+          cardEl.addEventListener('click', handleStockClick);
+          elements.stock.appendChild(cardEl);
+        } else {
+          const placeholder = createEmptySlot('🔄');
+          placeholder.addEventListener('click', handleStockClick);
+          elements.stock.appendChild(placeholder);
+        }
+      }
+
+      function renderWaste() {
+        elements.waste.innerHTML = '';
+        if(gameState.waste.length > 0) {
+          // Show only the top card (no stacking)
+          const card = gameState.waste[0];
+          const cardEl = createCardElement(card);
+          cardEl.dataset.pileType = 'waste';
+          cardEl.dataset.cardIndex = '0';
+          cardEl.addEventListener('click', handleCardClick);
+          elements.waste.appendChild(cardEl);
+        } else {
+          elements.waste.appendChild(createEmptySlot('💀'));
+        }
+      }
+
+      function renderFoundations() {
+        elements.foundations.innerHTML = '';
+        gameState.foundations.forEach((foundation, index) => {
+          const pileEl = document.createElement('div');
+          pileEl.className = 'pile';
+          pileEl.dataset.pileType = 'foundation';
+          pileEl.dataset.pileIndex = index;
+          
+          if(foundation.length > 0) {
+            const card = foundation[foundation.length - 1];
+            const cardEl = createCardElement(card);
+            cardEl.dataset.pileType = 'foundation';
+            cardEl.dataset.pileIndex = index;
+            cardEl.dataset.cardIndex = foundation.length - 1;
+            cardEl.addEventListener('click', handleCardClick);
+            pileEl.appendChild(cardEl);
+            
+            if(foundation.length === 13) {
+              pileEl.classList.add('foundation-glow');
+            }
+          } else {
+            const placeholder = createEmptySlot(SUITS[index] || '🕳️');
+            placeholder.addEventListener('click', (e) => handleEmptyPileClick('foundation', index));
+            pileEl.appendChild(placeholder);
+          }
+          
+          elements.foundations.appendChild(pileEl);
+        });
+      }
+
+      function renderTableau() {
+        elements.tableau.innerHTML = '';
+        gameState.tableau.forEach((pile, pileIndex) => {
+          const pileEl = document.createElement('div');
+          pileEl.className = 'pile';
+          pileEl.dataset.pileType = 'tableau';
+          pileEl.dataset.pileIndex = pileIndex;
+          
+          if(pile.length === 0) {
+            const placeholder = createEmptySlot('👑');
+            placeholder.addEventListener('click', (e) => handleEmptyPileClick('tableau', pileIndex));
+            pileEl.appendChild(placeholder);
+          } else {
+            pile.forEach((card, cardIndex) => {
+              const cardEl = createCardElement(card);
+              cardEl.style.top = `${cardIndex * 26}px`;
+              cardEl.style.zIndex = cardIndex + 1;
+              cardEl.dataset.pileType = 'tableau';
+              cardEl.dataset.pileIndex = pileIndex;
+              cardEl.dataset.cardIndex = cardIndex;
+              cardEl.addEventListener('click', handleCardClick);
+              pileEl.appendChild(cardEl);
+            });
+          }
+          
+          elements.tableau.appendChild(pileEl);
+        });
+      }
+
+      function createCardElement(card) {
+        const el = document.createElement('div');
+        el.className = 'card';
+        
+        if(card.back || !card.faceUp) {
+          el.classList.add('back');
+          el.innerHTML = '';
+          return el;
+        }
+        
+        el.classList.add('face');
+        if(card.red) el.classList.add('red');
+        
+        el.innerHTML = `
+          <div class="small">
+            <span class="rank">${card.rank}</span>
+            <span class="suit">${card.suit}</span>
+          </div>
+          <div style="font-size:48px;text-align:center;line-height:1;margin:auto;">
+            ${card.suit}
+          </div>
+          <div class="small" style="transform:rotate(180deg);">
+            <span class="rank">${card.rank}</span>
+            <span class="suit">${card.suit}</span>
+          </div>
+        `;
+        
+        return el;
+      }
+
+      function createEmptySlot(symbol) {
+        const el = document.createElement('div');
+        el.className = 'card back';
+        el.style.opacity = '0.8';
+        el.style.cursor = 'pointer';
+        el.innerHTML = '';
+        return el;
+      }
+
+      // Event handlers
+      function handleStockClick() {
+        if(gameState.stock.length === 0) {
+          // Recycle waste to stock
+          if(gameState.waste.length > 0) {
+            gameState.stock = gameState.waste.reverse().map(card => ({...card, faceUp: false}));
+            gameState.waste = [];
+            render();
+            updateStatus("The dead rise again... cards return to the stock.");
+          }
+          return;
+        }
+        
+        // Deal card to waste
+        const card = gameState.stock.shift();
+        card.faceUp = true;
+        gameState.waste.unshift(card);
+        gameState.moveCount++;
+        render();
+      }
+
+      function handleCardClick(e) {
+        e.stopPropagation();
+        const el = e.currentTarget;
+        const pileType = el.dataset.pileType;
+        const pileIndex = el.dataset.pileIndex ? Number(el.dataset.pileIndex) : null;
+        const cardIndex = el.dataset.cardIndex ? Number(el.dataset.cardIndex) : null;
+
+        console.log('Card clicked - pileType:', pileType, 'pileIndex:', pileIndex, 'cardIndex:', cardIndex);
+
+        const cardData = getCardData(pileType, pileIndex, cardIndex);
+        console.log('Card data:', cardData);
+        
+        if(!cardData || !cardData.card.faceUp) {
+          // Handle face-down cards in tableau (flip them)
+          if(pileType === 'tableau' && cardData && !cardData.card.faceUp) {
+            if(cardIndex === gameState.tableau[pileIndex].length - 1) {
+              console.log('Flipping face-down card');
+              gameState.tableau[pileIndex][cardIndex].faceUp = true;
+              render();
+              updateStatus(utils.randomChoice(MESSAGES.cardFlip));
+            }
+          }
+          return;
+        }
+        
+        // Auto-move logic: Try to move card to foundation first
+        if(tryAutoMoveToFoundation(cardData.card, {pileType, pileIndex, cardIndex})) {
+          return;
+        }
+        
+        if(!gameState.selected) {
+          console.log('No card selected, selecting this card');
+          selectCard(cardData, el, pileType, pileIndex, cardIndex);
+        } else {
+          console.log('Card already selected:', gameState.selected);
+          
+          // If clicking on the same card, deselect it
+          if(gameState.selected.pileType === pileType && 
+             gameState.selected.pileIndex === pileIndex && 
+             gameState.selected.cardIndex === cardIndex) {
+            clearSelection();
+            updateStatus("Card deselected...");
+            return;
+          }
+          
+          // Attempt to move to this card's pile
+          console.log('Attempting move...');
+          attemptMove(gameState.selected, {pileType, pileIndex, cardIndex});
+        }
+      }
+
+      function handleEmptyPileClick(pileType, pileIndex) {
+        if(!gameState.selected) return;
+        attemptMove(gameState.selected, {pileType, pileIndex, cardIndex: null});
+      }
+
+      function selectCard(cardData, element, pileType, pileIndex, cardIndex) {
+        // Can't select face-down or non-existent cards
+        if(!cardData || !cardData.card.faceUp) {
+          return;
+        }
+        
+        // For tableau, only allow selecting from the face-up portion
+        if(pileType === 'tableau') {
+          const pile = gameState.tableau[pileIndex];
+          // Find the first face-up card from the bottom
+          let firstFaceUpIndex = pile.length;
+          for(let i = pile.length - 1; i >= 0; i--) {
+            if(pile[i].faceUp) {
+              firstFaceUpIndex = i;
+            } else {
+              break;
+            }
+          }
+          
+          // Can only select from the face-up sequence
+          if(cardIndex < firstFaceUpIndex) {
+            return;
+          }
+        }
+        
+        // Clear any existing selection first
+        clearSelectionVisual();
+        
+        gameState.selected = {
+          pileType: pileType,
+          pileIndex: pileIndex,
+          cardIndex: cardIndex,
+          card: cardData.card
+        };
+        
+        element.classList.add('selected');
+        updateStatus(`Selected ${cardData.card.rank}${cardData.card.suit} - Choose destination...`);
+      }
+
+      function clearSelectionVisual() {
+        document.querySelectorAll('.card.selected').forEach(el => {
+          el.classList.remove('selected');
+        });
+      }
+
+      function clearSelection() {
+        gameState.selected = null;
+        clearSelectionVisual();
+      }
+
+      function getCardData(pileType, pileIndex, cardIndex) {
+        switch(pileType) {
+          case 'waste':
+            return gameState.waste.length > 0 ? {card: gameState.waste[0]} : null;
+          case 'foundation':
+            const foundation = gameState.foundations[pileIndex];
+            return foundation.length > 0 ? {card: foundation[foundation.length - 1]} : null;
+          case 'tableau':
+            const pile = gameState.tableau[pileIndex];
+            if(!pile) return null;
+            if(cardIndex >= pile.length || cardIndex < 0) return null;
+            return {card: pile[cardIndex]};
+          default:
+            return null;
+        }
+      }
+
+      // Move validation and execution
+      function attemptMove(from, to) {
+        console.log('=== ATTEMPTING MOVE ===');
+        console.log('From:', from);
+        console.log('To:', to);
+        
+        const movingCards = getMovingCards(from);
+        console.log('Moving cards:', movingCards);
+        
+        if(!movingCards || movingCards.length === 0) {
+          clearSelection();
+          updateStatus("Cannot move this card...");
+          return;
+        }
+        
+        let success = false;
+        
+        if(to.pileType === 'foundation') {
+          console.log('Attempting foundation move');
+          success = moveToFoundation(movingCards, to.pileIndex, from);
+        } else if(to.pileType === 'tableau') {
+          console.log('Attempting tableau move');
+          // For tableau moves, we want to place the card ON TOP of the target pile
+          // Not at a specific card index
+          success = moveToTableau(movingCards, to.pileIndex, from);
+        }
+        
+        console.log('Move result:', success);
+        
+        if(success) {
+          gameState.moveCount++;
+          updateStatus(utils.randomChoice(MESSAGES.goodMove));
+          render();
+          checkWin();
+          if(gameState.autoMove) {
+            setTimeout(attemptAutoMoves, 300);
+          }
+        } else {
+          updateStatus("That move is forbidden by the spirits...");
+        }
+        
+        clearSelection();
+      }
+
+      function getMovingCards(selection) {
+        const {pileType, pileIndex, cardIndex} = selection;
+        
+        switch(pileType) {
+          case 'waste':
+            return gameState.waste.length > 0 ? [gameState.waste[0]] : null;
+            
+          case 'foundation':
+            const foundation = gameState.foundations[pileIndex];
+            return foundation.length > 0 ? [foundation[foundation.length - 1]] : null;
+            
+          case 'tableau':
+            const pile = gameState.tableau[pileIndex];
+            
+            if(!pile || cardIndex >= pile.length || cardIndex < 0) {
+              return null;
+            }
+            
+            // Get all cards from this index to the end
+            const sequence = pile.slice(cardIndex);
+            
+            // First card must be face up
+            if(!sequence[0].faceUp) {
+              return null;
+            }
+            
+            // For single card, just return it
+            if(sequence.length === 1) {
+              return sequence;
+            }
+            
+            // For multiple cards, validate the sequence follows Klondike rules:
+            // Must be DESCENDING rank and ALTERNATING colors
+            for(let i = 0; i < sequence.length - 1; i++) {
+              const current = sequence[i];
+              const next = sequence[i + 1];
+              
+              // Must alternate in color (red/black)
+              if(current.red === next.red) {
+                return [sequence[0]];
+              }
+              
+              // Must be descending (current rank = next rank + 1)
+              if(utils.rankValue(current.rank) !== utils.rankValue(next.rank) + 1) {
+                return [sequence[0]];
+              }
+            }
+            
+            return sequence;
+            
+          default:
+            return null;
+        }
+      }
+
+      function moveToFoundation(movingCards, foundationIndex, from) {
+        if(movingCards.length !== 1) return false;
+        
+        const card = movingCards[0];
+        const foundation = gameState.foundations[foundationIndex];
+        const topCard = foundation[foundation.length - 1];
+        
+        if(!topCard) {
+          // Empty foundation - only accept Aces
+          if(card.rank === 'A') {
+            removeFromSource(from, 1);
+            foundation.push(card);
+            updateStatus(utils.randomChoice(MESSAGES.foundationMove));
+            return true;
+          }
+          return false;
+        }
+        
+        // Must be same suit and next rank
+        if(card.suit === topCard.suit && utils.rankValue(card.rank) === utils.rankValue(topCard.rank) + 1) {
+          removeFromSource(from, 1);
+          foundation.push(card);
+          updateStatus(utils.randomChoice(MESSAGES.foundationMove));
+          return true;
+        }
+        
+        return false;
+      }
+
+      function moveToTableau(movingCards, tableauIndex, from) {
+        const targetPile = gameState.tableau[tableauIndex];
+        const movingCard = movingCards[0];
+        
+        if(targetPile.length === 0) {
+          // Empty tableau column - only accept Kings
+          if(movingCard.rank === 'K') {
+            removeFromSource(from, movingCards.length);
+            gameState.tableau[tableauIndex] = movingCards.slice();
+            updateStatus("A King claims the empty throne of shadows...");
+            return true;
+          } else {
+            return false;
+          }
+        }
+        
+        const topCard = targetPile[targetPile.length - 1];
+        
+        // Target card must be face up
+        if(!topCard.faceUp) {
+          return false;
+        }
+        
+        // KLONDIKE RULES: Must be OPPOSITE color and ONE RANK LOWER
+        const colorsDifferent = movingCard.red !== topCard.red;
+        const movingRank = utils.rankValue(movingCard.rank);
+        const topRank = utils.rankValue(topCard.rank);
+        const rankValid = movingRank === topRank - 1;
+        
+        if(colorsDifferent && rankValid) {
+          removeFromSource(from, movingCards.length);
+          gameState.tableau[tableauIndex] = targetPile.concat(movingCards);
+          updateStatus("Cards descend in the shadows...");
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      function removeFromSource(from, count) {
+        const {pileType, pileIndex, cardIndex} = from;
+        
+        switch(pileType) {
+          case 'waste':
+            gameState.waste.shift();
+            break;
+          case 'foundation':
+            gameState.foundations[pileIndex].pop();
+            break;
+          case 'tableau':
+            gameState.tableau[pileIndex].splice(cardIndex, count);
+            // Flip the new top card if face down
+            const pile = gameState.tableau[pileIndex];
+            if(pile.length > 0 && !pile[pile.length - 1].faceUp) {
+              pile[pile.length - 1].faceUp = true;
+            }
+            break;
+        }
+      }
+
+      // Auto-move functionality
+      function attemptAutoMoves() {
+        let movesMade = 0;
+        let maxMoves = 50; // Prevent infinite loops
+        
+        while(movesMade < maxMoves) {
+          let foundMove = false;
+          
+          // Try to move cards to foundations
+          foundMove = tryAutoMoveToFoundations() || foundMove;
+          
+          if(!foundMove) break;
+          movesMade++;
+        }
+        
+        if(movesMade > 0) {
+          render();
+          checkWin();
+        }
+      }
+
+      function tryAutoMoveToFoundations() {
+        // Try waste to foundation
+        if(gameState.waste.length > 0) {
+          const card = gameState.waste[0];
+          for(let f = 0; f < 4; f++) {
+            const foundation = gameState.foundations[f];
+            const topCard = foundation[foundation.length - 1];
+            
+            if((!topCard && card.rank === 'A') || 
+               (topCard && topCard.suit === card.suit && 
+                utils.rankValue(card.rank) === utils.rankValue(topCard.rank) + 1)) {
+              gameState.waste.shift();
+              foundation.push(card);
+              return true;
+            }
+          }
+        }
+        
+        // Try tableau to foundation
+        for(let t = 0; t < 7; t++) {
+          const pile = gameState.tableau[t];
+          if(pile.length === 0) continue;
+          
+          const card = pile[pile.length - 1];
+          if(!card.faceUp) continue;
+          
+          for(let f = 0; f < 4; f++) {
+            const foundation = gameState.foundations[f];
+            const topCard = foundation[foundation.length - 1];
+            
+            if((!topCard && card.rank === 'A') || 
+               (topCard && topCard.suit === card.suit && 
+                utils.rankValue(card.rank) === utils.rankValue(topCard.rank) + 1)) {
+              pile.pop();
+              foundation.push(card);
+              
+              // Flip new top card if needed
+              if(pile.length > 0 && !pile[pile.length - 1].faceUp) {
+                pile[pile.length - 1].faceUp = true;
+              }
+              
+              return true;
+            }
+          }
+        }
+        
+        return false;
+      }
+
+      // Hint system
+      function findHint() {
+        // Check waste to foundation
+        if(gameState.waste.length > 0) {
+          const card = gameState.waste[0];
+          for(let f = 0; f < 4; f++) {
+            const foundation = gameState.foundations[f];
+            const topCard = foundation[foundation.length - 1];
+            
+            if((!topCard && card.rank === 'A') || 
+               (topCard && topCard.suit === card.suit && 
+                utils.rankValue(card.rank) === utils.rankValue(topCard.rank) + 1)) {
+              return {
+                type: 'waste-to-foundation',
+                message: `Move ${card.rank}${card.suit} from waste to foundation ${f + 1}`,
+                element: document.querySelector('[data-pile-type="waste"]')
+              };
+            }
+          }
+        }
+        
+        // Check tableau to foundation
+        for(let t = 0; t < 7; t++) {
+          const pile = gameState.tableau[t];
+          if(pile.length === 0) continue;
+          
+          const card = pile[pile.length - 1];
+          if(!card.faceUp) continue;
+          
+          for(let f = 0; f < 4; f++) {
+            const foundation = gameState.foundations[f];
+            const topCard = foundation[foundation.length - 1];
+            
+            if((!topCard && card.rank === 'A') || 
+               (topCard && topCard.suit === card.suit && 
+                utils.rankValue(card.rank) === utils.rankValue(topCard.rank) + 1)) {
+              return {
+                type: 'tableau-to-foundation',
+                message: `Move ${card.rank}${card.suit} from column ${t + 1} to foundation`,
+                element: document.querySelector(`[data-pile-type="tableau"][data-pile-index="${t}"] .card:last-child`)
+              };
+            }
+          }
+        }
+        
+        // Check tableau to tableau moves
+        for(let from = 0; from < 7; from++) {
+          const fromPile = gameState.tableau[from];
+          if(fromPile.length === 0) continue;
+          
+          for(let cardIdx = 0; cardIdx < fromPile.length; cardIdx++) {
+            const card = fromPile[cardIdx];
+            if(!card.faceUp) continue;
+            
+            // Check if this starts a valid sequence
+            const sequence = fromPile.slice(cardIdx);
+            let validSequence = true;
+            
+            for(let i = 1; i < sequence.length; i++) {
+              const prev = sequence[i-1];
+              const curr = sequence[i];
+              if(prev.red === curr.red || utils.rankValue(prev.rank) !== utils.rankValue(curr.rank) + 1) {
+                validSequence = false;
+                break;
+              }
+            }
+            
+            if(!validSequence) continue;
+            
+            for(let to = 0; to < 7; to++) {
+              if(to === from) continue;
+              
+              const toPile = gameState.tableau[to];
+              
+              if(toPile.length === 0) {
+                if(card.rank === 'K') {
+                  return {
+                    type: 'tableau-to-tableau',
+                    message: `Move ${card.rank}${card.suit} to empty column ${to + 1}`,
+                    element: document.querySelector(`[data-pile-type="tableau"][data-pile-index="${from}"][data-card-index="${cardIdx}"]`)
+                  };
+                }
+              } else {
+                const topCard = toPile[toPile.length - 1];
+                if(topCard.faceUp && topCard.red !== card.red && 
+                   utils.rankValue(card.rank) === utils.rankValue(topCard.rank) - 1) {
+                  return {
+                    type: 'tableau-to-tableau',
+                    message: `Move ${card.rank}${card.suit} sequence to column ${to + 1}`,
+                    element: document.querySelector(`[data-pile-type="tableau"][data-pile-index="${from}"][data-card-index="${cardIdx}"]`)
+                  };
+                }
+              }
+            }
+          }
+        }
+        
+        return null;
+      }
+
+      // Win condition check
+      function checkWin() {
+        const isWon = gameState.foundations.every(foundation => foundation.length === 13);
+        
+        if(isWon) {
+          const gameTime = utils.formatTime(Date.now() - gameState.startTime);
+          stopTimer();
+          showWinAnimation();
+          updateStatus(`🎃 ${utils.randomChoice(MESSAGES.win)} 🎃\nCompleted in ${gameState.moveCount} moves and ${gameTime}!`);
+          recordGameEnd(true);
+        }
+      }
+
+      function showWinAnimation() {
+        const overlay = document.createElement('div');
+        overlay.className = 'win-overlay';
+        
+        const message = document.createElement('div');
+        message.className = 'win-message';
+        message.innerHTML = '🎃 VICTORY! 🎃<br><small>The spirits bow to your mastery!</small>';
+        
+        overlay.appendChild(message);
+        document.body.appendChild(overlay);
+        
+        // Remove after 4 seconds
+        setTimeout(() => {
+          overlay.remove();
+        }, 4000);
+        
+        // Add some card celebration effects
+        document.querySelectorAll('.card').forEach((card, index) => {
+          setTimeout(() => {
+            card.style.transform += ' scale(1.1) rotate(10deg)';
+            setTimeout(() => {
+              card.style.transform = card.style.transform.replace(' scale(1.1) rotate(10deg)', '');
+            }, 200);
+          }, index * 50);
+        });
+      }
+
+      // UI Helper functions
+      function updateStatus(message) {
+        elements.status.textContent = message;
+      }
+
+      // Auto-move function for Aces and foundation-ready cards
+      function tryAutoMoveToFoundation(card, from) {
+        // Check each foundation pile
+        for(let f = 0; f < 4; f++) {
+          const foundation = gameState.foundations[f];
+          
+          if(foundation.length === 0) {
+            // Empty foundation - only accept Aces
+            if(card.rank === 'A') {
+              removeFromSource(from, 1);
+              foundation.push(card);
+              updateStatus(`${card.rank}${card.suit} finds its home on foundation ${f + 1}!`);
+              render();
+              gameState.moveCount++;
+              return true;
+            }
+          } else {
+            // Foundation has cards - check if this card can go on top
+            const topCard = foundation[foundation.length - 1];
+            if(card.suit === topCard.suit && utils.rankValue(card.rank) === utils.rankValue(topCard.rank) + 1) {
+              // EASIER: Auto-move more cards to foundations (A through 6)
+              if(utils.rankValue(card.rank) <= 6) {
+                removeFromSource(from, 1);
+                foundation.push(card);
+                updateStatus(`${card.rank}${card.suit} ascends to the foundation!`);
+                render();
+                gameState.moveCount++;
+                return true;
+              }
+            }
+          }
+        }
+        
+        return false;
+      }
+
+      // Button event handlers
+      elements.newBtn.addEventListener('click', initializeGame);
+      
+      elements.hintBtn.addEventListener('click', () => {
+        const hint = findHint();
+        if(hint) {
+          if(hint.element) {
+            hint.element.style.animation = 'pulse 1s ease-in-out 3';
+            hint.element.style.border = '3px solid #ffff00';
+            setTimeout(() => {
+              hint.element.style.animation = '';
+              hint.element.style.border = '';
+            }, 3000);
+          }
+          updateStatus(`💡 ${hint.message}`);
+        } else {
+          updateStatus(utils.randomChoice(MESSAGES.noHints));
+        }
+      });
+      
+      elements.autoBtn.addEventListener('click', () => {
+        gameState.autoMove = !gameState.autoMove;
+        elements.autoBtn.textContent = gameState.autoMove ? '⚡ Auto: ON' : '⚡ Auto: OFF';
+        if(gameState.autoMove) {
+          attemptAutoMoves();
+        }
+      });
+      
+      elements.themeBtn.addEventListener('click', () => {
+        gameState.isDarkMode = !gameState.isDarkMode;
+        
+        if(gameState.isDarkMode) {
+          // Dark spooky theme (default)
+          document.body.style.filter = 'none';
+          document.body.style.background = `
+            radial-gradient(circle at 20% 80%, rgba(139,0,139,0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255,69,0,0.08) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(0,0,0,0.8) 20%, transparent 80%),
+            linear-gradient(135deg, #0a0506 0%, #1a0f10 50%, #0f0a0b 100%)`;
+          elements.themeBtn.textContent = '🌙 Dark Mode';
+          updateStatus("The shadows embrace you...");
+        } else {
+          // Lighter spooky theme
+          document.body.style.filter = 'sepia(0.2) saturate(1.3) brightness(1.1)';
+          document.body.style.background = `
+            radial-gradient(circle at 20% 80%, rgba(139,0,139,0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255,140,0,0.12) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(50,30,30,0.6) 20%, transparent 80%),
+            linear-gradient(135deg, #2a1a16 0%, #3a2f20 50%, #2f2a1b 100%)`;
+          elements.themeBtn.textContent = '☀️ Light Mode';
+          updateStatus("A pale moonlight illuminates the cards...");
+        }
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        switch(e.key.toLowerCase()) {
+          case 'n':
+            if(e.ctrlKey || e.metaKey) {
+              e.preventDefault();
+              initializeGame();
+            }
+            break;
+          case 'h':
+            elements.hintBtn.click();
+            break;
+          case 'a':
+            elements.autoBtn.click();
+            break;
+          case 'escape':
+            clearSelection();
+            break;
+          case ' ':
+            if(gameState.stock.length > 0) {
+              handleStockClick();
+            }
+            break;
+        }
+      });
+
+      // Touch support for mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+      
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      });
+      
+      document.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].clientX;
+        const touchEndY = e.changedTouches[0].clientY;
+        const deltaX = touchEndX - touchStartX;
+        const deltaY = touchEndY - touchStartY;
+        
+        // Swipe gestures
+        if(Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+          if(deltaX > 0) {
+            // Swipe right - deal card
+            if(gameState.stock.length > 0) {
+              handleStockClick();
+            }
+          } else {
+            // Swipe left - hint
+            elements.hintBtn.click();
+          }
+        }
+      });
+
+      // Performance optimization - debounce render calls
+      let renderTimeout;
+      const debouncedRender = () => {
+        clearTimeout(renderTimeout);
+        renderTimeout = setTimeout(render, 16); // ~60fps
+      };
+
+      // Initialize the application
+      function initializeApp() {
+        loadStats();
+        showIntroScreen();
+        
+        // Add some atmosphere to intro
+        setTimeout(() => {
+          elements.status.textContent = "The cards await your command... May fortune favor the bold.";
+        }, 2000);
+      }
+
+      // Start the application
+      initializeApp();
+      
+    })();
+  </script>
+</body>
+</html>
