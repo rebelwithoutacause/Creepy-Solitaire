@@ -2,17 +2,17 @@
 
 **Haunted Solitaire — Halloween Edition**
 
-Браузърна игра на пасианс тип **Клондайк** (Klondike Solitaire), обвита в Halloween/хоръри визуален стил — тъмна тема, шрифт "Creepster", кървави капки, призрачни съобщения и анимации.
+A browser-based **Klondike Solitaire** game wrapped in a Halloween/horror visual style — dark theme, "Creepster" font, dripping blood, ghostly messages, and animations.
 
-Изцяло клиентско приложение — само отваряш `index.html` в браузър, без сървър, без build стъпка, без инсталация на пакети.
+A fully client-side application — just open `index.html` in a browser. No server, no build step, no package installation.
 
 ---
 
 ## 1. Overview
 
-`Creepy Solitaire` е класически Klondike пасианс с Halloween тематика. Проектът е самостоятелен и статичен — не изисква сървър, build стъпка или инсталация на пакети.
+`Creepy Solitaire` is a classic Klondike solitaire game with a Halloween theme. The project is self-contained and static — it requires no server, build step, or package installation.
 
-Репото съдържа само 4 файла, качени с **един-единствен commit**, т.е. няма history на разработка, branches, issues или CI — типично за бързо качен/генериран учебен или demo проект.
+The repo contains only 4 files, uploaded in a **single commit**, meaning there's no development history, branches, issues, or CI — typical of a quickly uploaded/generated learning or demo project.
 
 ---
 
@@ -20,15 +20,15 @@
 
 ```
 Creepy Solitaire/
-├── index.html                  # Цялата логика на играта (HTML + вграден JS) — 1391 реда
-├── styles.css                  # Всички стилове и анимации — 761 реда
-├── halloween.jpg                # Декоративно изображение
-└── scary-happy-halloween.jpg    # Декоративно изображение (показва се между тестето и фондацията)
+├── index.html                  # All game logic (HTML + inline JS) — 1391 lines
+├── styles.css                  # All styles and animations — 761 lines
+├── halloween.jpg                # Decorative image
+└── scary-happy-halloween.jpg    # Decorative image (shown between the deck and the foundations)
 ```
 
-Няма `package.json`, няма build tool (Webpack/Vite/др.), няма тестове, няма `.gitignore`, няма LICENSE файл.
+There's no `package.json`, no build tool (Webpack/Vite/etc.), no tests, no `.gitignore`, no LICENSE file.
 
-Единствената външна зависимост е Google Fonts CDN за шрифта **Creepster**:
+The only external dependency is the Google Fonts CDN for the **Creepster** font:
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
 ```
@@ -37,15 +37,15 @@ Creepy Solitaire/
 
 ## 3. Stack & Architecture
 
-| Слой | Технология |
+| Layer | Technology |
 |---|---|
-| Разметка | Чист HTML5 |
-| Стилове | Чист CSS3 (custom properties, keyframe анимации, media queries за responsive) |
-| Логика | Vanilla JavaScript (ES6+), всичко в **едно IIFE** (`(function(){ ... })()`) вътре в `<script>` таг в `index.html` |
-| Persistence | `localStorage` (статистика/резултати, ключ `hauntedSolitaireStats`) |
-| Рендиране | Императивен DOM manipulation (`innerHTML`, `createElement`) — без framework (React/Vue/etc.) |
+| Markup | Plain HTML5 |
+| Styling | Plain CSS3 (custom properties, keyframe animations, media queries for responsiveness) |
+| Logic | Vanilla JavaScript (ES6+), everything inside **one IIFE** (`(function(){ ... })()`) within a `<script>` tag in `index.html` |
+| Persistence | `localStorage` (stats/scores, key `hauntedSolitaireStats`) |
+| Rendering | Imperative DOM manipulation (`innerHTML`, `createElement`) — no framework (React/Vue/etc.) |
 
-Целият state на играта се пази в един обект `gameState`:
+The entire game state lives in a single `gameState` object:
 ```js
 let gameState = {
   deck: [], stock: [], waste: [],
@@ -59,85 +59,85 @@ let gameState = {
 };
 ```
 
-Архитектурата следва прост "render on state change" модел: всяка мутация на `gameState` е последвана от ръчно извикване на `render()`, което презаписва DOM-а на stock/waste/foundations/tableau наново (`renderStock`, `renderWaste`, `renderFoundations`, `renderTableau`).
+The architecture follows a simple "render on state change" model: every mutation of `gameState` is followed by a manual call to `render()`, which rebuilds the DOM for stock/waste/foundations/tableau from scratch (`renderStock`, `renderWaste`, `renderFoundations`, `renderTableau`).
 
 ---
 
 ## 4. Game Screens & UI Flow
 
-1. **Intro Screen** (`#introScreen`) — начален екран с бутони: Start, Instructions, Score.
-2. **Instructions Modal** — обяснение на правилата на Klondike.
-3. **Scores Modal** — статистика (изиграни игри, спечелени, win rate) и списък с последните до 50 резултата, сортирани по брой ходове/време.
-4. **Halloween Facts Modal** — 20 забавни факта за Halloween, чисто декоративно съдържание.
-5. **Game Screen** (`#gameScreen`) — самата дъска: stock, waste, 4 фондации, 7 tableau колони, брояч на ходове и таймер.
+1. **Intro Screen** (`#introScreen`) — start screen with buttons: Start, Instructions, Score.
+2. **Instructions Modal** — explains the rules of Klondike.
+3. **Scores Modal** — statistics (games played, games won, win rate) and a list of the last 50 results, sorted by move count/time.
+4. **Halloween Facts Modal** — 20 fun Halloween facts, purely decorative content.
+5. **Game Screen** (`#gameScreen`) — the actual board: stock, waste, 4 foundations, 7 tableau columns, move counter, and timer.
 
-Навигацията между екраните е чрез `classList` toggling на `.hidden`, без router.
+Navigation between screens is done via `classList` toggling of `.hidden`, with no router.
 
 ---
 
 ## 5. Game Logic (Klondike Rules)
 
-- Стандартно тесте от 52 карти (4 масти × 13 ранга), shuffle чрез Fisher–Yates (`utils.shuffle`).
-- Раздаване: 7 tableau колони с нарастващ брой карти (1..7), само последната карта във всяка колона е лицева нагоре — стандартно Klondike раздаване.
-- **Foundations:** приемат само аса първо, после нарастващо по маст (A→K).
-- **Tableau:** builds надолу с редуващи се цветове (червено/черно), може да мести последователности от карти наведнъж (валидирано в `getMovingCards`).
-- **Празна колона:** приема само крал (`K`).
-- **Stock/Waste:** клик върху тестето тегли карта към отпадъчната купчина; когато тестето свърши, "recycle" от waste обратно в stock (реплика ефект "The dead rise again...").
-- Взаимодействие е **click-to-select / click-to-move**, не drag-and-drop:
-  - Клик върху карта я селектира (оранжев outline).
-  - Клик върху дестинация се опитва да премести селектираната карта/поредица.
-  - Клик върху лицева-надолу горна карта я обръща.
-- **Auto-move to foundation:** при клик върху карта, играта първо се опитва автоматично да я премести на фондация, ако е валидно (`tryAutoMoveToFoundation`) — с изкуствено улеснение, автоматично се местят карти с ранг ≤ 6.
-- **"Spirit Guide" (Hint) бутон:** `findHint()` търси в ред: waste→foundation, tableau→foundation, tableau→tableau, и подсвектва картата с жълт border + pulse анимация за 3 секунди.
-- **"Auto-Move" toggle бутон:** при активиране автоматично прави всички възможни ходове към фондациите на цикъл (максимум 50 хода за защита от безкраен loop).
-- **Победа:** проверява се дали всичките 4 фондации имат по 13 карти → показва win overlay анимация ("🎃 VICTORY! 🎃"), спира таймера и записва резултата в `localStorage`.
+- A standard 52-card deck (4 suits × 13 ranks), shuffled via Fisher–Yates (`utils.shuffle`).
+- Deal: 7 tableau columns with an increasing number of cards (1..7), only the last card in each column is face-up — standard Klondike deal.
+- **Foundations:** accept only Aces first, then ascending by suit (A→K).
+- **Tableau:** builds down with alternating colors (red/black), can move sequences of cards at once (validated in `getMovingCards`).
+- **Empty column:** accepts only a King (`K`).
+- **Stock/Waste:** clicking the deck draws a card to the waste pile; when the deck runs out, it "recycles" from waste back into the stock (with the flavor message "The dead rise again...").
+- Interaction is **click-to-select / click-to-move**, not drag-and-drop:
+  - Clicking a card selects it (orange outline).
+  - Clicking a destination attempts to move the selected card/sequence.
+  - Clicking a face-down top card flips it.
+- **Auto-move to foundation:** when a card is clicked, the game first tries to automatically move it to a foundation if valid (`tryAutoMoveToFoundation`) — as a built-in ease-of-play tweak, cards ranked ≤ 6 are auto-moved.
+- **"Spirit Guide" (Hint) button:** `findHint()` searches in order: waste→foundation, tableau→foundation, tableau→tableau, and highlights the card with a yellow border + pulse animation for 3 seconds.
+- **"Auto-Move" toggle button:** when enabled, automatically makes all possible moves to the foundations in a loop (capped at 50 moves to guard against infinite loops).
+- **Win condition:** checks whether all 4 foundations have 13 cards each → shows a win overlay animation ("🎃 VICTORY! 🎃"), stops the timer, and records the result in `localStorage`.
 
 ---
 
 ## 6. Additional Features
 
-- **Таймер и брояч на ходове** — обновяват се на живо (`setInterval`, 1s tick).
-- **Тъмен/светъл режим** (`themeBtn`) — превключва CSS филтри (`sepia`) и градиентен фон, не е истинска light theme, а "по-светла" версия на същата тъмна тема.
-- **Клавиатурни shortcuts:**
-  - `Ctrl/Cmd+N` — нова игра
+- **Timer and move counter** — updated live (`setInterval`, 1s tick).
+- **Dark/light mode** (`themeBtn`) — toggles CSS filters (`sepia`) and the gradient background; not a true light theme, more of a "lighter" version of the same dark theme.
+- **Keyboard shortcuts:**
+  - `Ctrl/Cmd+N` — new game
   - `H` — hint
   - `A` — toggle auto-move
-  - `Escape` — деселектиране
-  - `Space` — тегли карта от stock
-- **Touch/swipe поддръжка за мобилни устройства** — swipe надясно тегли карта, swipe наляво иска hint.
-- **Персистентна статистика** в `localStorage`: брой изиграни игри, спечелени игри, win rate %, последните 50 резултата (дата, ходове, време, победа/загуба).
-- **Атмосферни детайли:** случайни "spooky" съобщения за различни събития (нова игра, обръщане на карта, успешен ход, победа и т.н.) от предефинирани масиви в `MESSAGES`.
+  - `Escape` — deselect
+  - `Space` — draw a card from the stock
+- **Touch/swipe support for mobile devices** — swipe right draws a card, swipe left asks for a hint.
+- **Persistent stats** in `localStorage`: number of games played, games won, win rate %, the last 50 results (date, moves, time, win/loss).
+- **Atmospheric touches:** random "spooky" messages for various events (new game, card flip, successful move, victory, etc.) drawn from predefined arrays in `MESSAGES`.
 
 ---
 
 ## 7. Visual Style
 
-- Тъмна, "хоръри" естетика: тъмночервено/лилаво градиенти, "дишащ" фон (`@keyframes breathe`), плаващи частици (`@keyframes float`), трепкащ текст (`flicker`, `ghostText`), капеща "кръв" анимация върху stock купчината (`.blood-drip`, `@keyframes drip`).
-  Всички карти на гърба показват статичен череп 💀 (`SPOOKY_SYMBOL`).
-- Шрифт "Creepster" за целия текст (хоръри стил).
-- Responsive: media queries на 768px и 480px за по-малки размери на картите и spacing на мобилни устройства.
-- Модалните прозорци (Instructions/Scores/Halloween Facts) използват fade/scale-in анимации.
+- Dark, "horror" aesthetic: dark red/purple gradients, a "breathing" background (`@keyframes breathe`), floating particles (`@keyframes float`), flickering text (`flicker`, `ghostText`), a dripping "blood" animation on the stock pile (`.blood-drip`, `@keyframes drip`).
+  All card backs show a static skull 💀 (`SPOOKY_SYMBOL`).
+- The "Creepster" font is used for all text (horror style).
+- Responsive: media queries at 768px and 480px for smaller card sizes and spacing on mobile devices.
+- The modal windows (Instructions/Scores/Halloween Facts) use fade/scale-in animations.
 
 ---
 
 ## 8. How to Run
 
-Не е нужен build процес:
+No build process needed:
 
-1. Клонирай репото:
+1. Clone the repo:
    ```bash
    git clone https://github.com/rebelwithoutacause/Creepy-Solitaire.git
    ```
-2. Отвори `Creepy Solitaire/index.html` директно в браузър (или го обслужи през прост локален сървър, ако искаш относителните пътища до изображенията/CSS да работят коректно откъм `file://`).
+2. Open `Creepy Solitaire/index.html` directly in a browser (or serve it via a simple local server if you want the relative paths to the images/CSS to resolve correctly from `file://`).
 
-Няма нужда от `npm install` или каквато и да е зависимост извън интернет връзка за Google Fonts.
+No need for `npm install` or any dependency beyond an internet connection for Google Fonts.
 
 ---
 
 ## 9. Known Limitations / Potential Improvements
 
-- **Няма drag-and-drop** — само click-to-move взаимодействие.
-- **Няма build/lint/test tooling** — целият JS е в един голям inline `<script>` блок (>1000 реда).
-- **Няма LICENSE файл** — не е ясно под какъв лиценз е публикуван кодът.
-- **Achievements/undo/redo липсват** — типични Klondike функции като "undo last move" не са реализирани.
-- Стойността "auto-move до ранг 6 на фондация" е нестандартно правило, което улеснява играта спрямо класически Klondike (съзнателно design решение, но си струва да се отбележи, защото променя трудността).
+- **No drag-and-drop** — click-to-move interaction only.
+- **No build/lint/test tooling** — all the JS lives in one large inline `<script>` block (>1000 lines).
+- **No LICENSE file** — it's unclear under what license the code is published.
+- **No achievements/undo/redo** — typical Klondike features like "undo last move" aren't implemented.
+- The "auto-move up to rank 6 to the foundation" rule is a non-standard tweak that makes the game easier than classic Klondike (a deliberate design choice, but worth noting since it changes the difficulty).
