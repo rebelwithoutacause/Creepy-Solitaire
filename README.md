@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Общ преглед
+## 1. Overview
 
 `Creepy Solitaire` е класически Klondike пасианс с Halloween тематика. Проектът е самостоятелен и статичен — не изисква сървър, build стъпка или инсталация на пакети.
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Структура на файловете
+## 2. File Structure
 
 ```
 Creepy Solitaire/
@@ -35,7 +35,7 @@ Creepy Solitaire/
 
 ---
 
-## 3. Стек и архитектура
+## 3. Stack & Architecture
 
 | Слой | Технология |
 |---|---|
@@ -63,7 +63,7 @@ let gameState = {
 
 ---
 
-## 4. Игрови екрани и UI поток
+## 4. Game Screens & UI Flow
 
 1. **Intro Screen** (`#introScreen`) — начален екран с бутони: Start, Instructions, Score.
 2. **Instructions Modal** — обяснение на правилата на Klondike.
@@ -75,7 +75,7 @@ let gameState = {
 
 ---
 
-## 5. Игрова логика (Klondike правила)
+## 5. Game Logic (Klondike Rules)
 
 - Стандартно тесте от 52 карти (4 масти × 13 ранга), shuffle чрез Fisher–Yates (`utils.shuffle`).
 - Раздаване: 7 tableau колони с нарастващ брой карти (1..7), само последната карта във всяка колона е лицева нагоре — стандартно Klondike раздаване.
@@ -94,7 +94,7 @@ let gameState = {
 
 ---
 
-## 6. Допълнителни функционалности
+## 6. Additional Features
 
 - **Таймер и брояч на ходове** — обновяват се на живо (`setInterval`, 1s tick).
 - **Тъмен/светъл режим** (`themeBtn`) — превключва CSS филтри (`sepia`) и градиентен фон, не е истинска light theme, а "по-светла" версия на същата тъмна тема.
@@ -110,7 +110,7 @@ let gameState = {
 
 ---
 
-## 7. Визуален стил
+## 7. Visual Style
 
 - Тъмна, "хоръри" естетика: тъмночервено/лилаво градиенти, "дишащ" фон (`@keyframes breathe`), плаващи частици (`@keyframes float`), трепкащ текст (`flicker`, `ghostText`), капеща "кръв" анимация върху stock купчината (`.blood-drip`, `@keyframes drip`).
   Всички карти на гърба показват статичен череп 💀 (`SPOOKY_SYMBOL`).
@@ -120,7 +120,7 @@ let gameState = {
 
 ---
 
-## 8. Как да се стартира
+## 8. How to Run
 
 Не е нужен build процес:
 
@@ -134,7 +134,7 @@ let gameState = {
 
 ---
 
-## 9. Известни ограничения / потенциални подобрения
+## 9. Known Limitations / Potential Improvements
 
 - **Няма drag-and-drop** — само click-to-move взаимодействие.
 - **Няма build/lint/test tooling** — целият JS е в един голям inline `<script>` блок (>1000 реда).
